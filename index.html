@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1A0710">
+<title>Samyuktha PV | Portfolio</title>
+<style>
+:root{--bg:#1A0710;--panel:#260B17;--panel2:#321020;--burgundy:#800020;--accent:#C2185B;--text:#F5E6E8;--muted:#c9aeb6;--gold:#D8B56A;--line:rgba(245,230,232,.14);--radius:22px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#431226 0%,var(--bg) 42%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+button,.btn{border:1px solid transparent;border-radius:999px;padding:11px 18px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn-primary{background:var(--accent);color:white}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-outline{background:transparent;color:var(--text);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--accent);background:#ffffff08}
+.small{font-size:.85rem;padding:8px 13px}
+.container{width:min(1100px,92%);margin:auto}
+.nav{position:sticky;top:0;z-index:10;background:#1a0710d9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.brand{font-weight:900;letter-spacing:.05em}
+.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.92rem}
+.nav-links a:hover{color:white}
+.hero{padding:76px 0 54px;display:grid;grid-template-columns:1.4fr .8fr;align-items:center;gap:50px;min-height:570px}
+.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;font-weight:800}
+.hero h1{font-size:clamp(2.5rem,6vw,5.2rem);line-height:1.04;margin:16px 0}
+.hero h1 em{font-style:normal;color:#e6a2bb}
+.hero-title{color:var(--muted);font-weight:700;max-width:650px}
+.hero p{color:var(--muted);max-width:650px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.profile-wrap{display:flex;justify-content:center}
+.profile-frame{width:min(300px,75vw);aspect-ratio:1;border-radius:50%;padding:9px;background:linear-gradient(140deg,var(--accent),var(--gold),var(--burgundy));box-shadow:0 20px 80px #c2185b2b}
+.profile-frame img,.profile-placeholder{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--panel2);display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center;padding:25px}
+section{padding:66px 0}
+.section-head{margin-bottom:28px}
+.section-head h2{font-size:clamp(1.8rem,3vw,2.7rem);margin:7px 0}
+.section-head p{color:var(--muted);max-width:720px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:linear-gradient(145deg,#2a0c19,#210914);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+.card h3{margin:0 0 8px;font-size:1.08rem}
+.card p{margin:0;color:var(--muted)}
+.taglist{display:flex;flex-wrap:wrap;gap:9px}
+.tag{border:1px solid #c2185b55;background:#c2185b12;color:#f0c5d4;border-radius:999px;padding:7px 12px;font-size:.88rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.subhead{font-size:1.2rem;margin:0 0 15px}
+.timeline{display:grid;gap:14px}
+.timeline-item{border-left:2px solid var(--accent);padding:2px 0 4px 18px}
+.timeline-item small{color:var(--gold)}
+.timeline-item p{color:var(--muted);margin:4px 0 0}
+.cert-card .meta,.activity-card .meta{font-size:.85rem;color:var(--gold);margin:0 0 8px}
+.cert-card .actions,.activity-card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.photo-grid img{width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.edit-panel{border:1px dashed #c2185b99;border-radius:var(--radius);padding:22px;background:#c2185b0b;margin-top:22px}
+.edit-panel summary{cursor:pointer;font-weight:800;color:#f0c5d4}
+.edit-note{color:var(--muted);font-size:.9rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.form-grid label{display:grid;gap:6px;color:var(--muted);font-size:.9rem}
+.form-grid .wide{grid-column:1/-1}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#16050c;color:var(--text);padding:11px}
+input[type=file]{padding:9px}
+textarea{min-height:100px;resize:vertical}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+.contact-links{display:flex;gap:12px;flex-wrap:wrap}
+.empty{color:var(--muted);font-size:.9rem}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f5e6e8;color:#1a0710;padding:10px 16px;border-radius:999px;font-weight:700;z-index:20;box-shadow:0 10px 30px #0005}
+@media(max-width:850px){
+.hero{grid-template-columns:1fr;min-height:auto;padding-top:55px;gap:30px}
+.profile-wrap{grid-row:1}
+.hero-copy{text-align:center}
+.hero-copy p,.hero-title{margin-left:auto;margin-right:auto}
+.hero-actions{justify-content:center}
+.grid{grid-template-columns:repeat(2,1fr)}
+.nav-links{display:none}
+.two-col{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+section{padding:48px 0}
+.grid{grid-template-columns:1fr}
+.form-grid{grid-template-columns:1fr}
+.form-grid .wide{grid-column:auto}
+.profile-frame{width:220px}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+</head>
+<body>
+
+<header class="nav">
+<div class="container nav-inner">
+<a class="brand" href="#home">SAMYUKTHA <span>PV.</span></a>
+<nav class="nav-links" aria-label="Main navigation">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#certificates">Certificates</a>
+<a href="#activities">Activities</a>
+<a href="#contact">Contact</a>
+<a href="#admin">Admin</a>
+</nav>
+<a class="btn btn-outline small" href="#contact">Let's connect</a>
+</div>
+</header>
+
+<main>
+
+<section class="container hero" id="home">
+<div class="hero-copy">
+<div class="eyebrow">Portfolio · Curious mind, creative spirit</div>
+<h1>Hi, I'm <em>Samyuktha PV</em></h1>
+<div class="hero-title">B.Tech CSBS Student | KGISL Institute of Technology | Aspiring Data Analyst</div>
+<p>Interested in editing, digital marketing, technology, and research. I love exploring new ideas and learning something new every day.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#about">Explore my portfolio</a>
+<a class="btn btn-outline" href="https://github.com/samyukthavelusamy14" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+</div>
+<div class="profile-wrap">
+<div class="profile-frame">
+<div id="profilePlaceholder" class="profile-placeholder">Your profile photo<br>can be added here</div>
+<img id="profileImage" class="hidden" alt="Samyuktha's profile photo">
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">A little about me</div>
+<h2>Curious by nature. Always learning.</h2>
+</div>
+<div class="card">
+<p>I am a B.Tech CSBS student with a strong interest in editing, digital marketing, and research. I am currently learning UI/UX, SQL, Python, and web development, and I enjoy exploring new technologies and continuously developing my skills.</p><br>
+<p>Research is one of my major interests. I have collaborated with a college faculty member on a research project, which resulted in a published book chapter. I have also worked on another research project that is currently unpublished.</p><br>
+<p>I am curious, eager to learn, and excited to explore new opportunities that help me grow both creatively and technically.</p>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">My toolkit</div>
+<h2>Skills & learning</h2>
+<p>Skills and learning areas shared by me.</p>
+</div>
+<div class="two-col">
+<div class="card">
+<h3 class="subhead">Skills</h3>
+<div class="taglist">
+<span class="tag">HTML</span>
+<span class="tag">Canva</span>
+<span class="tag">CapCut</span>
+<span class="tag">Research Skills</span>
+</div>
+</div>
+<div class="card">
+<h3 class="subhead">Currently learning</h3>
+<div class="taglist">
+<span class="tag">UI/UX</span>
+<span class="tag">SQL</span>
+<span class="tag">Python</span>
+<span class="tag">Web Development</span>
+</div>
+</div>
+</div>
+<div class="card" style="margin-top:16px">
+<h3 class="subhead">Fields of interest</h3>
+<div class="taglist">
+<span class="tag">Editing</span>
+<span class="tag">Digital Marketing</span>
+<span class="tag">Research</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="certificates">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Learning & recognition</div>
+<h2>Certificates & achievements</h2>
+<p>Course certificates, webinars, and quiz achievements.</p>
+</div>
+<div class="grid" id="certificateList">
+<p class="empty">Certificates will load from the portfolio database.</p>
+</div>
+</div>
+</section>
+
+<section id="activities">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Leadership & involvement</div>
+<h2>Coordinator work & activities</h2>
+<p>Event coordination, committee work, and volunteering.</p>
+</div>
+<div class="grid" id="activityList">
+<p class="empty">Activities will load from the portfolio database.</p>
+</div>
+</div>
+</section>
+
+<section id="links">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Find me online</div>
+<h2>Connect & explore</h2>
+</div>
+<div class="grid">
+<div class="card">
+<h3>GitHub</h3>
+<p>Explore my profile and repositories.</p>
+<div class="actions">
+<a class="btn btn-outline small" href="https://github.com/samyukthavelusamy14" target="_blank" rel="noopener">View GitHub ↗</a>
+</div>
+</div>
+<div class="card">
+<h3>LinkedIn</h3>
+<p>Connect with me professionally.</p>
+<div class="actions">
+<a class="btn btn-outline small" href="https://www.linkedin.com/in/samyuktha-velusamy-002938377" target="_blank" rel="noopener">View LinkedIn ↗</a>
+</div>
+</div>
+<div class="card">
+<h3>Resume</h3>
+<p id="resumeStatus">Resume will be available here when uploaded by the portfolio owner.</p>
+<div class="actions">
+<a class="btn btn-outline small hidden" id="resumeDownload" href="#" target="_blank" rel="noopener">View / download resume</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="admin">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Portfolio owner</div>
+<h2>Admin dashboard</h2>
+<p>Sign in to manage certificates, activities, profile photo, and resume. Visitors can view public portfolio content but cannot make changes.</p>
+</div>
+
+<div class="card" id="adminLoginCard">
+<h3>Owner login</h3>
+<form id="loginForm" class="form-grid">
+<label>Email<input name="email" type="email" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<div class="wide form-actions">
+<button class="btn btn-primary" type="submit">Sign in</button>
+<button class="btn btn-outline" id="showForgotPassword" type="button">Forgot password?</button>
+</div>
+</form>
+
+<form id="resetRequestForm" class="form-grid hidden">
+<p class="edit-note wide">Enter your owner email. Supabase will send a secure password-reset link.</p>
+<label class="wide">Owner email<input name="email" type="email" autocomplete="email" required></label>
+<div class="wide form-actions">
+<button class="btn btn-primary" type="submit">Send reset link</button>
+<button class="btn btn-outline" id="cancelResetRequest" type="button">Back to login</button>
+</div>
+</form>
+
+<form id="newPasswordForm" class="form-grid hidden">
+<p class="edit-note wide">Choose a new password for your portfolio owner account.</p>
+<label>New password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+<label>Confirm password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+<div class="wide form-actions">
+<button class="btn btn-primary" type="submit">Update password</button>
+</div>
+</form>
+<p class="edit-note" id="resetHelpText">Use the email and password you created under Supabase Authentication → Users.</p>
+</div>
+<div id="adminPanel" class="hidden">
+<div class="card" style="margin-top:16px">
+<div class="form-actions" style="justify-content:space-between;align-items:center">
+<strong id="adminWelcome">Signed in</strong>
+<button class="btn btn-outline small" id="logoutButton" type="button">Sign out</button>
+</div>
+<p class="edit-note">Changes are saved online and can appear on the public portfolio after refreshing.</p>
+</div>
+
+<details class="edit-panel" open>
+<summary>＋ Add / edit certificate</summary>
+<form id="certificateForm" class="form-grid">
+<input type="hidden" name="itemId">
+<label>Certificate title<input name="title" required></label>
+<label>Issuing organization<input name="issuer"></label>
+<label>Date<input name="date" placeholder="e.g. Dec 2026"></label>
+<label>Verification link (optional)<input name="link" type="url" placeholder="https://..."></label>
+<label class="wide">Description / result<textarea name="description"></textarea></label>
+<label class="wide">Certificate file (optional)<input name="file" type="file" accept="image/*,.pdf"></label>
+<div class="wide form-actions">
+<button class="btn btn-primary" type="submit" id="certificateSubmit">Save certificate</button>
+<button class="btn btn-outline hidden" type="button" id="certificateCancel">Cancel edit</button>
+</div>
+</form>
+</details>
+
+<details class="edit-panel">
+<summary>＋ Add / edit activity</summary>
+<form id="activityForm" class="form-grid">
+<input type="hidden" name="itemId">
+<label>Role / position<input name="role" required></label>
+<label>Organization / event<input name="organization" required></label>
+<label>Date<input name="date" placeholder="e.g. Jan 2027"></label>
+<label class="wide">Description / contribution<textarea name="description"></textarea></label>
+<label class="wide">Event photo (optional)<input name="photo" type="file" accept="image/*"></label>
+<div class="wide form-actions">
+<button class="btn btn-primary" type="submit" id="activitySubmit">Save activity</button>
+<button class="btn btn-outline hidden" type="button" id="activityCancel">Cancel edit</button>
+</div>
+</form>
+</details>
+
+<details class="edit-panel">
+<summary>＋ Update profile photo</summary>
+<label>Profile photo<input id="adminProfileFile" type="file" accept="image/*"></label>
+<div class="form-actions">
+<button class="btn btn-primary" type="button" id="saveProfile">Upload / replace photo</button>
+<button class="btn btn-outline" type="button" id="removeProfile">Remove photo</button>
+</div>
+</details>
+
+<details class="edit-panel">
+<summary>＋ Update resume</summary>
+<label>Resume PDF<input id="adminResumeFile" type="file" accept="application/pdf"></label>
+<div class="form-actions">
+<button class="btn btn-primary" type="button" id="saveResume">Upload / replace resume</button>
+<button class="btn btn-outline" type="button" id="removeResume">Remove resume</button>
+</div>
+</details>
+</div>
+
+<p id="adminMessage" class="edit-note" role="status"></p>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Let's connect</div>
+<h2>Contact me</h2>
+<p>For professional connections, learning opportunities, and collaboration.</p>
+</div>
+<div class="card">
+<div class="contact-links">
+<a class="btn btn-primary" href="mailto:samyukthavelsamy14@gmail.com">Email me</a>
+<a class="btn btn-outline" href="tel:9487715572">Call me</a>
+<a class="btn btn-outline" href="https://www.linkedin.com/in/samyuktha-velusamy-002938377" target="_blank" rel="noopener">LinkedIn ↗</a>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="footer">
+<div class="container">© <span id="year"></span> Samyuktha PV · Deep Burgundy Portfolio</div>
+</footer>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+const CONFIG=window.PORTFOLIO_CONFIG||{};
+const PROJECT_URL=CONFIG.supabaseUrl||'';
+const PUBLISHABLE_KEY=CONFIG.publishableKey||'';
+const OWNER_ID='06c6ecb5-048d-496b-bcfb-11d11731a945';
+const BUCKET='portfolio-files';
+
+let supabaseClient=null, currentUser=null;
+
+const $=id=>document.getElementById(id);
+
+function toast(msg){
+ const t=$('toast');
+ t.textContent=msg;
+ t.classList.remove('hidden');
+ setTimeout(()=>t.classList.add('hidden'),3000);
+}
+
+function esc(s=''){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function adminMsg(s){
+ $('adminMessage').textContent=s||'';
+}
+
+function setAdminUI(user){
+ currentUser=user||null;
+ const isOwner=!!user&&user.id===OWNER_ID;
+
+ $('adminLoginCard').classList.toggle('hidden',isOwner);
+ $('adminPanel').classList.toggle('hidden',!isOwner);
+
+ if(user&&!isOwner){
+  $('adminLoginCard').classList.remove('hidden');
+  $('adminPanel').classList.add('hidden');
+  adminMsg('This account is not authorized as the portfolio owner. Sign out and use the owner account.');
+ }else if(isOwner){
+  $('adminWelcome').textContent='Signed in as '+(user.email||'portfolio owner');
+  adminMsg('Owner access enabled.');
+ }
+}
+
+function getPublicUrl(path){
+ return supabaseClient.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+function objectPathFromPublicUrl(url){
+ const marker='/storage/v1/object/public/'+BUCKET+'/';
+ const i=(url||'').indexOf(marker);
+ return i>=0?decodeURIComponent(url.slice(i+marker.length)):null;
+}
+
+async function uploadFile(file,path){
+ const {error}=await supabaseClient.storage.from(BUCKET).upload(path,file,{
+  upsert:true,
+  contentType:file.type||'application/octet-stream',
+  cacheControl:'3600'
+ });
+ if(error)throw error;
+ return getPublicUrl(path);
+}
+
+async function deleteFileUrl(url){
+ const path=objectPathFromPublicUrl(url);
+ if(path){
+  const {error}=await supabaseClient.storage.from(BUCKET).remove([path]);
+  if(error)console.warn(error);
+ }
+}
+
+function linkButton(url,label){
+ return url?`<a class="btn btn-outline small" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`:'';
+}
+
+function adminActionButtons(item){
+ return currentUser?.id===OWNER_ID
+ ?`<div class="actions">
+ <button class="btn btn-outline small" type="button" data-edit="${esc(item.id)}">Edit</button>
+ <button class="btn btn-outline small" type="button" data-delete="${esc(item.id)}">Delete</button>
+ </div>`:'';
+}
+
+async function renderPortfolioItems(){
+ const {data,error}=await supabaseClient.from('portfolio_items')
+ .select('*').order('created_at',{ascending:false});
+
+ if(error){
+  console.error(error);
+  $('certificateList').innerHTML='<p class="empty">Could not load certificates. Check Supabase table and public read policy.</p>';
+  $('activityList').innerHTML='<p class="empty">Could not load activities.</p>';
+  return;
+ }
+
+ const certs=(data||[]).filter(x=>x.item_type==='certificate');
+ const acts=(data||[]).filter(x=>x.item_type==='activity');
+
+ const certWrap=$('certificateList');
+ certWrap.innerHTML=certs.length?'':'<p class="empty">No certificates have been added yet.</p>';
+
+ certs.forEach(x=>{
+  const el=document.createElement('article');
+  el.className='card cert-card';
+  el.innerHTML=`<p class="meta">${esc(x.issuer||'')}${x.item_date?' · '+esc(x.item_date):''}</p>
+  <h3>${esc(x.title)}</h3>
+  <p>${esc(x.description||'')}</p>
+  ${x.file_url?`<div class="actions">${linkButton(x.file_url,'View certificate')}</div>`:''}
+  <div class="actions">${linkButton(x.verification_url,'Verify certificate')}</div>
+  ${adminActionButtons(x)}`;
+  certWrap.appendChild(el);
+ });
+
+ const actWrap=$('activityList');
+ actWrap.innerHTML=acts.length?'':'<p class="empty">No activities have been added yet.</p>';
+
+ acts.forEach(x=>{
+  const el=document.createElement('article');
+  el.className='card activity-card';
+  el.innerHTML=`<p class="meta">${esc(x.issuer||'')}${x.item_date?' · '+esc(x.item_date):''}</p>
+  <h3>${esc(x.title)}</h3>
+  <p>${esc(x.description||'')}</p>
+  ${x.file_url?`<div class="photo-grid"><img src="${esc(x.file_url)}" alt="Activity photo" loading="lazy"></div>`:''}
+  ${adminActionButtons(x)}`;
+  actWrap.appendChild(el);
+ });
+
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteItem(b.dataset.delete));
+ document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>startEdit(b.dataset.edit,data));
+}
+
+async function loadPublicAssets(){
+ const profileUrl=getPublicUrl('assets/profile-photo');
+ const resumeUrl=getPublicUrl('assets/resume.pdf');
+
+ try{
+  const r=await fetch(profileUrl,{method:'HEAD',cache:'no-store'});
+  if(r.ok){
+   $('profileImage').src=profileUrl;
+   $('profileImage').classList.remove('hidden');
+   $('profilePlaceholder').classList.add('hidden');
+  }
+ }catch(e){}
+
+ try{
+  const r=await fetch(resumeUrl,{method:'HEAD',cache:'no-store'});
+  if(r.ok){
+   $('resumeStatus').textContent='Resume available.';
+   $('resumeDownload').href=resumeUrl;
+   $('resumeDownload').classList.remove('hidden');
+  }
+ }catch(e){}
+}
+
+async function deleteItem(id){
+ if(!confirm('Delete this portfolio entry?'))return;
+
+ const {data,error}=await supabaseClient.from('portfolio_items')
+ .select('file_url').eq('id',id).maybeSingle();
+
+ if(error){toast('Could not find entry');return}
+ if(data?.file_url)await deleteFileUrl(data.file_url);
+
+ const {error:delError}=await supabaseClient.from('portfolio_items')
+ .delete().eq('id',id);
+
+ if(delError){toast('Delete failed: '+delError.message);return}
+
+ await renderPortfolioItems();
+ toast('Entry deleted');
+}
+
+function resetCertForm(){
+ const f=$('certificateForm');
+ f.reset();
+ f.itemId.value='';
+ $('certificateSubmit').textContent='Save certificate';
+ $('certificateCancel').classList.add('hidden');
+}
+
+function resetActivityForm(){
+ const f=$('activityForm');
+ f.reset();
+ f.itemId.value='';
+ $('activitySubmit').textContent='Save activity';
+ $('activityCancel').classList.add('hidden');
+}
+
+function startEdit(id,items){
+ const x=items.find(y=>y.id===id);
+ if(!x)return;
+
+ if(x.item_type==='certificate'){
+  const f=$('certificateForm');
+  f.itemId.value=x.id;
+  f.title.value=x.title||'';
+  f.issuer.value=x.issuer||'';
+  f.date.value=x.item_date||'';
+  f.link.value=x.verification_url||'';
+  f.description.value=x.description||'';
+  $('certificateSubmit').textContent='Update certificate';
+  $('certificateCancel').classList.remove('hidden');
+  f.closest('details').open=true;
+  f.scrollIntoView({behavior:'smooth',block:'center'});
+ }else{
+  const f=$('activityForm');
+  f.itemId.value=x.id;
+  f.role.value=x.title||'';
+  f.organization.value=x.issuer||'';
+  f.date.value=x.item_date||'';
+  f.description.value=x.description||'';
+  $('activitySubmit').textContent='Update activity';
+  $('activityCancel').classList.remove('hidden');
+  f.closest('details').open=true;
+  f.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+}
+
+function showPasswordResetForm(){
+ if(!$('newPasswordForm'))return;
+
+ $('loginForm').classList.add('hidden');
+ $('resetRequestForm').classList.add('hidden');
+ $('resetHelpText').classList.add('hidden');
+ $('newPasswordForm').classList.remove('hidden');
+
+ adminMsg('Recovery link verified. Enter your new password below.');
+ $('newPasswordForm').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+$('showForgotPassword').onclick=()=>{
+ $('loginForm').classList.add('hidden');
+ $('resetRequestForm').classList.remove('hidden');
+ $('resetRequestForm').elements.email.value=$('loginForm').elements.email.value.trim();
+ $('resetHelpText').classList.add('hidden');
+ adminMsg('Enter the owner email to receive a password-reset link.');
+};
+
+$('cancelResetRequest').onclick=()=>{
+ $('resetRequestForm').classList.add('hidden');
+ $('loginForm').classList.remove('hidden');
+ $('resetHelpText').classList.remove('hidden');
+ adminMsg('');
+};
+
+$('resetRequestForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ if(!supabaseClient){
+  adminMsg('Supabase setup is incomplete.');
+  return;
+ }
+
+ const email=e.target.elements.email.value.trim();
+
+ // Updated redirect: use the deployed Netlify website, not localhost.
+ const redirectTo='https://6b0ef2aba4d555951556e036--strong-cajeta-5e4dd8.netlify.app/';
+
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo});
+
+ if(error){
+  adminMsg('Could not send reset email: '+error.message);
+  return;
+ }
+
+ adminMsg('If this email belongs to an account, Supabase will send a password-reset link. Check your inbox and spam folder.');
+ e.target.reset();
+});
+
+$('newPasswordForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const f=e.target;
+ const password=f.elements.password.value;
+ const confirmPassword=f.elements.confirmPassword.value;
+
+ if(password.length<8){
+  adminMsg('Use at least 8 characters for your new password.');
+  return;
+ }
+
+ if(password!==confirmPassword){
+  adminMsg('The two passwords do not match.');
+  return;
+ }
+
+ const {error}=await supabaseClient.auth.updateUser({password});
+
+ if(error){
+  adminMsg('Password update failed: '+error.message);
+  return;
+ }
+
+ f.reset();
+ f.classList.add('hidden');
+ $('loginForm').classList.remove('hidden');
+ $('resetHelpText').classList.remove('hidden');
+
+ adminMsg('Password updated successfully. You can now sign in with your new password.');
+ history.replaceState(null,document.title,window.location.pathname+window.location.search+'#admin');
+});
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ if(!supabaseClient){
+  adminMsg('Add your Supabase publishable key in config.js first.');
+  return;
+ }
+
+ const f=e.target;
+ const {data,error}=await supabaseClient.auth.signInWithPassword({
+  email:f.email.value.trim(),
+  password:f.password.value
+ });
+
+ if(error){
+  adminMsg('Login failed: '+error.message);
+  return;
+ }
+
+ setAdminUI(data.user);
+
+ if(data.user.id!==OWNER_ID){
+  await supabaseClient.auth.signOut();
+  setAdminUI(null);
+  adminMsg('This account is not the portfolio owner.');
+  return;
+ }
+
+ f.reset();
+ await renderPortfolioItems();
+ toast('Admin signed in');
+});
+
+$('logoutButton').onclick=async()=>{
+ await supabaseClient.auth.signOut();
+ setAdminUI(null);
+ adminMsg('Signed out.');
+ toast('Signed out');
+};
+
+$('certificateForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ if(currentUser?.id!==OWNER_ID){
+  adminMsg('Please sign in as the owner.');
+  return;
+ }
+
+ const f=e.target;
+ const id=f.itemId.value;
+ let fileUrl=null;
+
+ try{
+  if(f.file.files[0]){
+   fileUrl=await uploadFile(f.file.files[0],`certificates/${Date.now()}-${f.file.files[0].name.replace(/[^a-zA-Z0-9._-]/g,'_')}`);
+  }
+
+  const row={
+   item_type:'certificate',
+   title:f.title.value.trim(),
+   issuer:f.issuer.value.trim()||null,
+   item_date:f.date.value.trim()||null,
+   description:f.description.value.trim()||null,
+   verification_url:f.link.value.trim()||null
+  };
+
+  if(fileUrl)row.file_url=fileUrl;
+
+  let result;
+  if(id){
+   result=await supabaseClient.from('portfolio_items').update(row).eq('id',id);
+  }else{
+   result=await supabaseClient.from('portfolio_items').insert(row);
+  }
+
+  if(result.error)throw result.error;
+
+  resetCertForm();
+  await renderPortfolioItems();
+  toast(id?'Certificate updated':'Certificate added');
+ }catch(err){
+  adminMsg('Save failed: '+err.message);
+ }
+});
+
+$('activityForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ if(currentUser?.id!==OWNER_ID){
+  adminMsg('Please sign in as the owner.');
+  return;
+ }
+
+ const f=e.target;
+ const id=f.itemId.value;
+ let fileUrl=null;
+
+ try{
+  if(f.photo.files[0]){
+   fileUrl=await uploadFile(f.photo.files[0],`activities/${Date.now()}-${f.photo.files[0].name.replace(/[^a-zA-Z0-9._-]/g,'_')}`);
+  }
+
+  const row={
+   item_type:'activity',
+   title:f.role.value.trim(),
+   issuer:f.organization.value.trim()||null,
+   item_date:f.date.value.trim()||null,
+   description:f.description.value.trim()||null
+  };
+
+  if(fileUrl)row.file_url=fileUrl;
+
+  let result;
+  if(id){
+   result=await supabaseClient.from('portfolio_items').update(row).eq('id',id);
+  }else{
+   result=await supabaseClient.from('portfolio_items').insert(row);
+  }
+
+  if(result.error)throw result.error;
+
+  resetActivityForm();
+  await renderPortfolioItems();
+  toast(id?'Activity updated':'Activity added');
+ }catch(err){
+  adminMsg('Save failed: '+err.message);
+ }
+});
+
+$('certificateCancel').onclick=resetCertForm;
+$('activityCancel').onclick=resetActivityForm;
+
+$('saveProfile').onclick=async()=>{
+ if(currentUser?.id!==OWNER_ID){
+  toast('Sign in as owner first');
+  return;
+ }
+
+ const f=$('adminProfileFile').files[0];
+ if(!f){
+  toast('Choose a photo first');
+  return;
+ }
+
+ try{
+  await uploadFile(f,'assets/profile-photo');
+  await loadPublicAssets();
+  $('adminProfileFile').value='';
+  toast('Profile photo updated online');
+ }catch(e){
+  adminMsg('Photo upload failed: '+e.message);
+ }
+};
+
+$('removeProfile').onclick=async()=>{
+ if(currentUser?.id!==OWNER_ID)return;
+
+ try{
+  const {error}=await supabaseClient.storage.from(BUCKET).remove(['assets/profile-photo']);
+  if(error)throw error;
+
+  $('profileImage').classList.add('hidden');
+  $('profilePlaceholder').classList.remove('hidden');
+  toast('Profile photo removed');
+ }catch(e){
+  adminMsg('Could not remove photo: '+e.message);
+ }
+};
+
+$('saveResume').onclick=async()=>{
+ if(currentUser?.id!==OWNER_ID){
+  toast('Sign in as owner first');
+  return;
+ }
+
+ const f=$('adminResumeFile').files[0];
+ if(!f){
+  toast('Choose a PDF first');
+  return;
+ }
+
+ if(f.type!=='application/pdf'){
+  toast('Please choose a PDF');
+  return;
+ }
+
+ try{
+  await uploadFile(f,'assets/resume.pdf');
+  await loadPublicAssets();
+  $('adminResumeFile').value='';
+  toast('Resume updated online');
+ }catch(e){
+  adminMsg('Resume upload failed: '+e.message);
+ }
+};
+
+$('removeResume').onclick=async()=>{
+ if(currentUser?.id!==OWNER_ID)return;
+
+ try{
+  const {error}=await supabaseClient.storage.from(BUCKET).remove(['assets/resume.pdf']);
+  if(error)throw error;
+
+  $('resumeDownload').classList.add('hidden');
+  $('resumeStatus').textContent='Resume not currently available.';
+  toast('Resume removed');
+ }catch(e){
+  adminMsg('Could not remove resume: '+e.message);
+ }
+};
+
+$('year').textContent=new Date().getFullYear();
+
+(function init(){
+ if(!PROJECT_URL||!PUBLISHABLE_KEY||PUBLISHABLE_KEY.startsWith('PASTE_')||!window.supabase?.createClient){
+  adminMsg('Supabase setup needed: add the project URL and publishable key in config.js.');
+  $('certificateList').innerHTML='<p class="empty">Connect Supabase to load portfolio content.</p>';
+  $('activityList').innerHTML='<p class="empty">Connect Supabase to load portfolio content.</p>';
+  return;
+ }
+
+ supabaseClient=window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY);
+
+ supabaseClient.auth.getSession().then(async({data})=>{
+  const user=data.session?.user||null;
+  setAdminUI(user);
+  await renderPortfolioItems();
+  await loadPublicAssets();
+ }).catch(e=>adminMsg('Supabase connection failed: '+e.message));
+
+ supabaseClient.auth.onAuthStateChange((event,session)=>{
+  setAdminUI(session?.user||null);
+  if(event==='PASSWORD_RECOVERY')showPasswordResetForm();
+ });
+
+ supabaseClient.auth.getSession().then(({data})=>{
+  if(window.location.hash.includes('type=recovery')&&data.session)showPasswordResetForm();
+ });
+})();
+</script>
+</body>
+</html>
